@@ -1,0 +1,11 @@
+{
+  "name": "maggie-christmas-tree",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node scripts/build.cjs",
+    "prepare-page": "node prepare.cjs"
+  },
+  "engines": { "node": ">=18" }
+}
