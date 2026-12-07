@@ -2,10 +2,12 @@
   "name": "maggie-christmas-tree",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "node server.cjs",
     "build": "node scripts/build.cjs",
-    "prepare-page": "node prepare.cjs"
+    "build:mobile": "node scripts/build-mobile.cjs",
+    "test": "node --test gestures.test.js intro.test.js presentation.test.js"
   },
   "engines": { "node": ">=18" }
 }
