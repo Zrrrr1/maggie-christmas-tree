@@ -10,4 +10,9 @@ const files=['index.html','mobile.html','app.js','render.js','gestures.js','intr
 for(const file of files)fs.copyFileSync(path.join(root,file),path.join(out,file));
 fs.cpSync(path.join(root,'fonts'),path.join(out,'fonts'),{recursive:true});
 fs.cpSync(path.join(root,'vendor/mediapipe'),path.join(out,'vendor/mediapipe'),{recursive:true});
+const gift=path.join(out,'gift');
+fs.cpSync(path.join(root,'gift'),gift,{recursive:true});
+fs.cpSync(path.join(out,'fonts'),path.join(gift,'fonts'),{recursive:true});
+fs.cpSync(path.join(out,'vendor/mediapipe'),path.join(gift,'vendor/mediapipe'),{recursive:true});
+fs.copyFileSync(path.join(root,'bgm.mp3'),path.join(gift,'bgm.mp3'));
 console.log('Static desktop + mobile site ready in dist/');
