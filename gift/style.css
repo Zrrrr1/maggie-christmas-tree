@@ -1,5 +1,12 @@
 @font-face{font-family:'Dancing Script';src:url('./fonts/dancing-script.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:'Great Vibes';src:url('./fonts/great-vibes.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{
+  font-family:'Cormorant Garamond';
+  src:url('./fonts/cormorant-garamond-italic.ttf') format('truetype');
+  font-style:italic;
+  font-weight:300 700;
+  font-display:swap;
+}
 :root{color-scheme:dark;font-family:system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:#061016;color:#e9f1ed;--muted:#9aada4;--stroke:#253d34}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -105,7 +112,14 @@ body .winter-scene.is-presenting[data-wide=true] .presentation-hint{display:bloc
 .unfold .leaf{transform:rotateY(-180deg)}
 .paper,.print{background:linear-gradient(100deg,#dcc6a1,#fff2d8 12%,#fffaef 70%,#f7e8ce);box-shadow:0 10px 42px #0005}
 .paper{display:flex;flex-direction:column;justify-content:center;padding:11%;gap:8%;font:clamp(12px,7cqw,23px)/1.85 KaiTi,STKaiti,serif;color:#673c28;outline:1px solid #c99955;outline-offset:-4cqw}
-.paper i{font:9cqw 'Dancing Script',cursive;align-self:end}
+.paper .recipient{
+  font:400 clamp(15px,10.8cqw,40px)/1.2 'Dancing Script',cursive;
+  white-space:nowrap;
+}
+.paper i{
+  align-self:end;
+  font:italic 400 clamp(16px,11cqw,42px)/1.2 'Cormorant Garamond',Georgia,serif;
+}
 .foil{text-align:center;color:#b68a41}
 #flip,.print{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 #flip{padding:0;border:none;background:#ffeccb;opacity:1;box-shadow:0 10px 42px #0005}
@@ -113,6 +127,14 @@ body .winter-scene.is-presenting[data-wide=true] .presentation-hint{display:bloc
 .print{transform:rotateY(180deg);padding:4%;background:#fdf0d6}
 .print img:first-child{object-position:center 89%}
 .print::after{position:absolute;content:"";inset:0;box-shadow:inset -12px 0 18px -10px #5b321672}
+#card-music-toggle{
+  position:absolute;
+  top:max(8px,env(safe-area-inset-top));
+  left:max(12px,env(safe-area-inset-left));
+  z-index:2;
+  border-radius:24px;
+  min-height:44px;
+}
 #prompt{margin-top:calc(var(--page)*.29);font:14px/44px serif;letter-spacing:.2em;color:#fff2ca}
 #letter nav{display:flex;gap:6px}
 #letter nav button{font-size:12px;min-height:44px;padding:6px 12px;border-radius:25px}

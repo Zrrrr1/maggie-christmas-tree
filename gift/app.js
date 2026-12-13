@@ -271,7 +271,7 @@ toggle.onclick=()=>{
   if(muted)music.pause();else void playMusic();
 };
 function firstInteraction(e){
-  if(toggle.contains(e.target)||muted||!music.paused)return;
+  if(e.target.closest('.mail, #letter')||toggle.contains(e.target)||muted||!music.paused)return;
   void playMusic();
 }
 document.addEventListener('click',firstInteraction,true);
@@ -295,8 +295,43 @@ const letter=document.querySelector('#letter');
 const flip=letter.querySelector('#flip');
 const choices=letter.querySelector('nav');
 const prints=[...letter.querySelectorAll('.print img')];
+const cardMusic=letter.querySelector('#card-music');
+const cardMusicToggle=letter.querySelector('#card-music-toggle');
+const cardTracks=['./music/meadow.mp3','./music/river.mp3','./music/starlight.mp3'];
+let cardMuted=false;
+let resumeSceneMusic=false;
+let activeTrack=-1;
+
+function updateCardMusicButton(){
+  const playing=!cardMusic.paused&&!cardMusic.ended;
+  cardMusicToggle.textContent=playing?'Ⅱ 暂停贺卡音乐':'♫ 播放贺卡音乐';
+  cardMusicToggle.setAttribute('aria-pressed',String(playing));
+}
+function playCardMusic(){
+  void cardMusic.play().catch(updateCardMusicButton);
+}
+for(const event of ['play','pause','ended','error']){
+  cardMusic.addEventListener(event,updateCardMusicButton);
+}
+cardMusicToggle.onclick=()=>{
+  cardMuted=!cardMusic.paused&&!cardMusic.ended;
+  if(cardMuted)cardMusic.pause();
+  else playCardMusic();
+};
+letter.addEventListener('close',()=>{
+  cardMusic.pause();
+  if(resumeSceneMusic&&!muted&&!disposed&&!letter.open)void playMusic();
+  resumeSceneMusic=false;
+});
+window.addEventListener('pagehide',()=>cardMusic.pause());
 let lastPrint=-1;
 function selectPrint(i){
+  if(activeTrack!==i){
+    activeTrack=i;
+    cardMusic.src=cardTracks[i];
+    updateCardMusicButton();
+    if(!cardMuted)playCardMusic();
+  }
   lastPrint=i;
   prints.forEach((img,j)=>{
     img.hidden=i!==j;
@@ -305,6 +340,11 @@ function selectPrint(i){
 }
 for(const button of document.querySelectorAll('.mail')){
   button.onclick=()=>{
+    resumeSceneMusic=!music.paused;
+    music.pause();
+    cardMuted=muted;
+    activeTrack=-1;
+    cardMusicToggle.hidden=true;
     letter.classList.remove('unfold');
     choices.hidden=true;
     letter.querySelector('#prompt').hidden=false;
@@ -319,6 +359,7 @@ flip.onclick=()=>{
   flip.disabled=true;
   letter.classList.add('unfold');
   choices.hidden=false;
+  cardMusicToggle.hidden=false;
   letter.querySelector('#prompt').hidden=true;
   choices.children[lastPrint].focus({preventScroll:true});
 };

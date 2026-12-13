@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>TO:Maggie · 手机版圣诞树</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=cards-2">
 </head>
 <body data-layout="mobile">
   <main id="maggie-gesture-demo" data-camera="off">
@@ -16,10 +16,12 @@
       <img class="city" src="city.png" alt="">
       <dialog id="letter" aria-label="给 Maggie 的圣诞贺卡">
         <button id="dismiss" aria-label="关闭贺卡">×</button>
+        <button id="card-music-toggle" type="button" hidden>♫ 播放贺卡音乐</button>
+        <audio id="card-music" preload="none"></audio>
         <div class="book">
           <div class="paper">
             <span class="foil">✧　❄　✧</span>
-            <div>TO MAGGIE：</div>
+            <div class="recipient">TO MAGGIE：</div>
             <div>圣诞节快乐，<br>新的一天<span>接着磕飞雪吧~</span></div>
             <i>VELA</i>
           </div>
@@ -27,8 +29,8 @@
             <button id="flip" aria-label="翻开贺卡"><img src="cover.png" alt="广州塔与圣诞花环"></button>
             <div class="print">
               <img src="meadow.jpg" alt="花田双伞">
-              <img src="river.png" alt="珠江初雪" hidden>
-              <img src="stage.png" alt="星光合唱" hidden>
+              <img src="river-b.png" alt="珠江初雪" hidden>
+              <img src="stage-d.png" alt="星光合唱" hidden>
             </div>
           </div>
         </div>
@@ -77,6 +79,6 @@
     </div>
     <footer><span>可直接点按按钮或左右滑动，也可开启摄像头用手势互动</span><span>摄像头画面隐藏 · 不录制、不上传</span></footer>
   </main>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=cards-2"></script>
 </body>
 </html>
