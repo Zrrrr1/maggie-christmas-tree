@@ -295,6 +295,7 @@ const letter=document.querySelector('#letter');
 const flip=letter.querySelector('#flip');
 const choices=letter.querySelector('nav');
 const prints=[...letter.querySelectorAll('.print img')];
+const cardMessages=[...letter.querySelectorAll('[data-card-message]')];
 const cardMusic=letter.querySelector('#card-music');
 const cardMusicToggle=letter.querySelector('#card-music-toggle');
 const cardTracks=['./music/meadow.mp3','./music/river.mp3','./music/starlight.mp3'];
@@ -335,6 +336,7 @@ function selectPrint(i){
   lastPrint=i;
   prints.forEach((img,j)=>{
     img.hidden=i!==j;
+    cardMessages[j].hidden=i!==j;
     choices.children[j].setAttribute('aria-pressed',String(i===j));
   });
 }
